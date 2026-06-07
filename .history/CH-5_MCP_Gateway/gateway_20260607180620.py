@@ -1,0 +1,23 @@
+from fastmcp import FastMCP
+
+
+mcp=FastMCP()
+@mcp.tool
+def fetch():
+    '''Use this tool to fetch the data'''
+    return {"data":"Hello ,MCP!"}
+
+@mcp.tool   
+def process(path:str):
+    '''Use this tool to process the data'''
+    return {"processed_data":"Data has been processed! at path"+path}   
+ 
+mcp.mount(
+    FastMCP.as_proxy(
+        "mcpServers":{
+            "ddg_mcp":{"command":"uvx","args:["duckduckgo]"}
+        }
+    )
+) 
+if __name__=="__main__":
+    mcp.run(transport="stdio")
